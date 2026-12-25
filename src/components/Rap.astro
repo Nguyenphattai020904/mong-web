@@ -1,0 +1,36 @@
+---
+import { anh } from "../anh.mjs";
+import { svgCat } from "../banve.mjs";
+import { chuKe, MAC_DINH } from "../ke.mjs";
+import { BUOC } from "../xuong.mjs";
+
+const alt = ["Xà hông còn rời, đầu xà hướng vào lỗ trên chân", "Cây chốt vuông sắp đóng ngang qua chân", "Đầu mộng của mặt kệ đang chui vào lỗ trên chân", "Cây nêm sắp gõ xuống lỗ trên đầu mộng"];
+---
+
+<section class="rap" id="rap" aria-labelledby="rap-ten">
+  <div class="rap-loi">
+    <h2 id="rap-ten">Ráp bốn bước, đồ nghề là một cái vồ cao su</h2>
+    <p>Xưởng ráp thử trước, đánh số từng món rồi tháo ra chở tới. Kệ <span data-k="tom">{chuKe(MAC_DINH).tom}</span> có <b data-k="mon">{chuKe(MAC_DINH).mon}</b> món gỗ. Dọn nhà thì làm ngược từ bước bốn về bước một.</p>
+  </div>
+  <ol class="khung">
+    {BUOC.map((b, i) => (
+      <li>
+        <img src={anh(`buoc-${i + 1}`)} width="960" height="816" loading="lazy" alt={alt[i]} />
+        <div><h3>{b.ten}</h3><p>{b.ta}</p></div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="cat-doi" aria-labelledby="cat-ten">
+  <div class="cat-hinh"><Fragment set:html={svgCat()} /></div>
+  <div class="cat-loi">
+    <h2 id="cat-ten">Cắt đôi khớp ra coi</h2>
+    <dl>
+      <div><dt>Vai mộng</dt><dd>Ván dừng lại ở mặt trong chân, nên hai chân luôn cách đều nhau từ dưới lên trên.</dd></div>
+      <div><dt>Nêm</dt><dd>Mặt trong đứng, mặt ngoài vát. Đóng xuống thì nó đẩy chân vô, kéo ván ra, hai bên ôm chặt.</dd></div>
+      <div><dt>Hai li để dành</dt><dd>Lỗ nêm ăn lùi vô trong chân 2 li. Gỗ khô co lại vẫn còn chỗ cho nêm siết thêm.</dd></div>
+      <div><dt>Đầu mộng</dt><dd>Ló ra 4,5 cm mỗi bên. Cắt ngắn hơn thì nêm dễ làm nứt đầu ván.</dd></div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+---
+// Màn đầu: chiếc kệ đứng trước tường quét vôi xanh, phiếu chọn cỡ bên cạnh.
+// Hình tĩnh có sẵn trong HTML, 3D tải sau rồi mới thế chỗ.
+import { anh } from "../anh.mjs";
+import { cao, chuKe, dem, giaThapNhat, GO, MAC_DINH, NGANG, SAU, TANG, tienChu } from "../ke.mjs";
+import { doTinh } from "../ke3d/khung.js";
+import { DT, DT_GOI } from "../xuong.mjs";
+
+const chu = chuKe(MAC_DINH);
+const so = doTinh(MAC_DINH);
+const tangs = Array.from({ length: TANG.lon - TANG.nho + 1 }, (_, i) => TANG.nho + i);
+---
+
+<section class="hero" id="ke" data-hero>
+  <div class="nen" data-nen aria-hidden="true"><i class="chan-tuong"></i><i class="san"></i></div>
+  <div class="lop" data-lop aria-hidden="true"></div>
+
+  <header class="dau">
+    <a class="hieu" href="/" aria-label="Mộng, về đầu trang">Mộng</a>
+    <nav aria-label="Các phần của trang">
+      <a href="#rap">Cách ráp</a>
+      <a href="#go">Loại gỗ</a>
+      <a href="#co">Cỡ hay đóng</a>
+      <a href="#dat">Đặt kệ</a>
+    </nav>
+    <a class="goi" href={`tel:${DT_GOI}`}><span>Gọi </span>{DT}</a>
+  </header>
+
+  <div class="loi">
+    <h1>Kệ gỗ ráp mộng, không một con ốc</h1>
+    <p>Xưởng mộc ở Bến Tre, đóng theo cỡ bạn chọn. Dọn nhà thì rút nêm, tháo ra chở. <b>Từ {tienChu(giaThapNhat())}.</b></p>
+  </div>
+
+  <div class="cho" data-cho>
+    <img
+      class="tinh"
+      src={anh("ke-1100")}
+      srcset={[700, 1100, 1600].map((n) => `${anh(`ke-${n}`)} ${n}w`).join(", ")}
+      sizes="(min-width: 1000px) 1000px, 160vw"
+      width="2000"
+      height="1700"
+      fetchpriority="high"
+      draggable="false"
+      alt="Chiếc kệ bốn tầng bằng gỗ cao su, đầu mộng ló ra hai bên chân, có nêm đóng đứng"
+    />
+    <div class="do-tinh" aria-hidden="true">
+      <svg viewBox={`0 0 ${so.w} ${so.h}`} preserveAspectRatio="xMidYMax meet"><path d={so.d} /></svg>
+      <span>ngang {MAC_DINH.ngang}</span><span>cao {cao(MAC_DINH.tang)}</span><span>sâu {SAU}</span>
+    </div>
+    <div class="ban-ve" data-go={MAC_DINH.go} data-ve></div>
+  </div>
+
+  <div class="thao" data-thao-hop hidden>
+    <p data-loi-thao>Kéo để tháo kệ, thả ra thì kệ tự ráp lại</p>
+    <input type="range" min="0" max="100" value="0" aria-label="Tháo kệ" aria-valuetext="đang ráp kín" autocomplete="off" data-thao />
+    <p class="nut">
+      <button type="button" data-nut-thao>Tháo rời hết</button>
+      <button type="button" aria-pressed="false" data-nut-gan>Xem gần khớp mộng</button>
+    </p>
+  </div>
+
+  <form class="phieu" aria-labelledby="phieu-ten" autocomplete="off" data-phieu>
+    <h2 id="phieu-ten">Phiếu đóng kệ</h2>
+    <div class="o">
+      <label for="p-ngang">Bề ngang</label>
+      <output for="p-ngang" data-k="ngang">{chu.ngang}</output>
+      <div class="thuoc">
+        <input id="p-ngang" type="range" name="ngang" min={NGANG.nho} max={NGANG.lon} step={NGANG.buoc} value={MAC_DINH.ngang} aria-valuetext={chu.ngang} />
+        <ol aria-hidden="true">{[60, 70, 80, 90, 100, 110, 120].map((n) => <li>{n}</li>)}</ol>
+      </div>
+    </div>
+    <fieldset class="o tang">
+      <legend>Số tầng</legend>
+      <div>{tangs.map((n) => <label><input type="radio" name="tang" value={n} checked={n === MAC_DINH.tang} /><span>{n}</span></label>)}</div>
+    </fieldset>
+    <fieldset class="o go">
+      <legend>Gỗ</legend>
+      <div>
+        {GO.map((g) => (
+          <label>
+            <input type="radio" name="go" value={g.id} checked={g.id === MAC_DINH.go} />
+            <span><img src={anh(`mau-${g.id}`)} width="176" height="176" alt="" />{g.ten}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <p class="so-lieu">Cao <b data-k="cao">{chu.cao}</b>, sâu <b>{SAU}&nbsp;cm</b>. Ván dày <b data-k="van">{chu.van}</b>, mỗi tầng lọt lòng <b data-k="lot">{chu.lot}</b>. Bề ngang tính cả đầu mộng ló ra hai bên.</p>
+    <dl>
+      <div><dt>Gỗ <span data-k="go">{chu.go}</span></dt><dd data-k="tien-go">{chu["tien-go"]}</dd></div>
+      <div><dt>Công đục <span data-k="mong">{dem(MAC_DINH).mong}</span> mộng</dt><dd data-k="tien-cong">{chu["tien-cong"]}</dd></div>
+      <div><dt>Chà nhám, lau dầu</dt><dd data-k="tien-xong">{chu["tien-xong"]}</dd></div>
+      <div class="tong"><dt>Tạm tính</dt><dd data-k="tong">{chu.tong}</dd></div>
+    </dl>
+    <p class="nut"><a class="chinh" href="#dat">Đặt kệ này</a><a href={`tel:${DT_GOI}`}>Gọi hỏi xưởng</a></p>
+    <p class="hide" role="status" data-noi></p>
+    <noscript><p class="so-lieu">Trình duyệt đang tắt JavaScript nên không đổi cỡ ở đây được. Bạn gọi xưởng, đọc số đo là có giá.</p></noscript>
+  </form>
+</section>

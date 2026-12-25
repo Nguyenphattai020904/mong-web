@@ -1,0 +1,36 @@
+---
+import { svgTruoc } from "../banve.mjs";
+import { MAC_DINH, tinNhan } from "../ke.mjs";
+import { DT, DT_GOI, HOI } from "../xuong.mjs";
+---
+
+<section class="dat" id="dat" aria-labelledby="dat-ten">
+  <div class="dat-loi">
+    <h2 id="dat-ten">Đặt chiếc kệ này</h2>
+    <p>Để lại số, xưởng gọi hỏi chỗ đặt kệ rồi mới chốt giá. Muốn nói liền thì gọi <a href={`tel:${DT_GOI}`}>{DT}</a>.</p>
+  </div>
+  <form novalidate data-dat>
+    <p class="nhap"><label for="d-ten">Tên bạn</label><input id="d-ten" name="ten" autocomplete="name" maxlength="60" aria-describedby="loi-ten" /><span class="loi-o" id="loi-ten"></span></p>
+    <p class="nhap"><label for="d-dt">Số điện thoại</label><input id="d-dt" name="dt" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="loi-dt" /><span class="loi-o" id="loi-dt"></span></p>
+    <p class="nhap"><label for="d-noi">Giao tới đâu <small>(không bắt buộc)</small></label><input id="d-noi" name="noi" autocomplete="street-address" maxlength="160" /></p>
+    <p class="nhap"><label for="d-dan">Dặn thêm <small>(không bắt buộc)</small></label><textarea id="d-dan" name="dan" rows="2" maxlength="300" placeholder="Ví dụ: để bếp, sàn hơi dốc"></textarea></p>
+    <p class="nut"><button class="chinh" type="submit">Nhắn Zalo cho xưởng</button></p>
+    <noscript><p>Trình duyệt đang tắt JavaScript nên ô này không soạn tin được. Bạn gọi <a href={`tel:${DT_GOI}`}>{DT}</a> giúp xưởng.</p></noscript>
+  </form>
+  <div class="tin">
+    <h3 id="tin-ten">Tin xưởng sẽ nhận</h3>
+    <div class="bong-tin">
+      <div class="ve-nho" data-go={MAC_DINH.go} data-ve><Fragment set:html={svgTruoc(MAC_DINH, { ghi: true })} /></div>
+      <div data-tin>{tinNhan(MAC_DINH).map((d) => <p>{d}</p>)}</div>
+    </div>
+    <div class="xong" tabindex="-1" role="status" data-xong hidden>
+      <p><b>Đây là bản mẫu nên tin không gửi đi đâu.</b> Trên trang thật, bấm nút này là mở Zalo của xưởng, tin đã viết sẵn y như trên, kèm link mở lại đúng chiếc kệ.</p>
+      <button type="button" data-sua>Sửa lại tin</button>
+    </div>
+  </div>
+</section>
+
+<section class="hoi" aria-labelledby="hoi-ten">
+  <h2 id="hoi-ten">Hỏi trước khi đặt</h2>
+  <div>{HOI.map(([h, d], i) => <details open={i === 0}><summary>{h}</summary><p>{d}</p></details>)}</div>
+</section>

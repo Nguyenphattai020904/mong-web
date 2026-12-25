@@ -1,0 +1,14 @@
+---
+import { svgTruoc } from "../banve.mjs";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Không thấy trang này, Mộng" description="Trang này không có.">
+  <main class="lac">
+    <div>
+      <h1>Kệ này trống trơn</h1>
+      <p>Đường dẫn bị sai hoặc trang đã dọn đi chỗ khác. <a href="/">Về xem chiếc kệ 3D</a></p>
+    </div>
+    <div class="dung" data-mau="cao-su"><Fragment set:html={svgTruoc({ ngang: 90, tang: 3, go: "cao-su" })} /></div>
+  </main>
+</Base>

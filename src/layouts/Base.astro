@@ -1,0 +1,52 @@
+---
+import chu from "../fonts/commissioner-latin.woff2?url";
+import chuVi from "../fonts/commissioner-vietnamese.woff2?url";
+import to from "../fonts/alfa-latin.woff2?url";
+import toVi from "../fonts/alfa-vietnamese.woff2?url";
+import Motion from "../components/Motion.astro";
+import { DT, DT_GOI } from "../xuong.mjs";
+import "../phong.css";
+import "../styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#a5cdc2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL("/chia-se.jpg", Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/chuyen-dong.js"></script>
+    {[to, toVi, chu, chuVi].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <aside class="mau" aria-label="Về bản mẫu này">
+      <p>Bản mẫu do <a href="https://nguyenphattai.id.vn/">Nguyễn Phát Tài</a> làm, không đóng kệ thật.</p>
+      <Motion />
+    </aside>
+    <slot />
+    <footer class="chan-trang">
+      <p class="hieu" aria-hidden="true">Mộng</p>
+      <div>
+        <p>Mộng, xưởng mộc ở Bến Tre. Gọi đặt kệ: <a href={`tel:${DT_GOI}`}>{DT}</a></p>
+        <p>Mộng là thương hiệu giả định. Giá, số điện thoại, ngày giao và loại gỗ đều là dữ liệu mẫu. Hình kệ dựng bằng máy từ số đo, không phải ảnh chụp.</p>
+      </div>
+      <p><a href="https://nguyenphattai.id.vn/dich-vu/">Làm trang như thế này</a></p>
+    </footer>
+  </body>
+</html>

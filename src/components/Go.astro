@@ -1,0 +1,25 @@
+---
+import { anh } from "../anh.mjs";
+import { chuKe, duong, GO, MAC_DINH } from "../ke.mjs";
+
+const chu = chuKe(MAC_DINH);
+---
+
+<section class="loai-go" id="go" aria-labelledby="go-ten">
+  <div class="go-loi">
+    <h2 id="go-ten">Cùng một chiếc kệ, bốn thứ gỗ</h2>
+    <p>Giá bên dưới tính cho kệ bạn đang chọn: <span data-k="ngang">{chu.ngang}</span>, <span data-k="tang">{chu.tang}</span>.</p>
+  </div>
+  <ul>
+    {GO.map((g) => (
+      <li>
+        <img src={anh(`van-${g.id}`)} width="1400" height="362" loading="lazy" alt={`Tấm ván ${g.ten.toLowerCase()}, đầu cắt sẵn hai cái mộng`} />
+        <div>
+          <h3>{g.ten}</h3>
+          <p>{g.ta}</p>
+          <p class="gia"><b data-k={`gia-${g.id}`}>{chu[`gia-${g.id}`]}</b><a href={duong({ ...MAC_DINH, go: g.id })} data-chon={JSON.stringify({ go: g.id })} data-chon-go={g.id} data-dang={g.id === MAC_DINH.go ? "" : undefined}><span class="chua">Đổi kệ sang gỗ này</span><span class="roi">Kệ đang dùng gỗ này</span></a></p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

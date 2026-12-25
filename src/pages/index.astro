@@ -1,0 +1,28 @@
+---
+import Co from "../components/Co.astro";
+import Dat from "../components/Dat.astro";
+import Go from "../components/Go.astro";
+import Hero from "../components/Hero.astro";
+import Rap from "../components/Rap.astro";
+import { chuKe, MAC_DINH } from "../ke.mjs";
+import Base from "../layouts/Base.astro";
+import { DT, DT_GOI } from "../xuong.mjs";
+
+const chu = chuKe(MAC_DINH);
+---
+
+<Base title="Mộng, kệ gỗ ráp mộng ở Bến Tre" description="Xưởng mộc đóng kệ ráp mộng, không ốc vít. Chọn bề ngang, số tầng, loại gỗ, xem kệ 3D và giá liền.">
+  <main>
+    <Hero />
+    <Rap />
+    <Go />
+    <Co />
+    <Dat />
+  </main>
+  <aside class="thanh-day" aria-label="Giá đang chọn và nút gọi">
+    <p><b data-k="tong">{chu.tong}</b><span data-k="tom">{chu.tom}</span></p>
+    <a href={`tel:${DT_GOI}`} aria-label={`Gọi xưởng, ${DT}`}>Gọi</a>
+    <a class="chinh" href="#dat">Đặt kệ</a>
+  </aside>
+  <script src="../scripts/trang.js"></script>
+</Base>

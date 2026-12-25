@@ -1,0 +1,25 @@
+---
+// Năm cỡ đứng chung một sàn, cùng một tỉ lệ, để so được cái nào cao cái nào thấp.
+import { svgTruoc } from "../banve.mjs";
+import { coChu, duong, gia, goCua, tienChu } from "../ke.mjs";
+import { CO } from "../xuong.mjs";
+---
+
+<section class="co" id="co" aria-labelledby="co-ten">
+  <div class="co-loi">
+    <h2 id="co-ten">Chưa biết đóng cỡ nào?</h2>
+    <p>Năm cỡ vẽ cùng một tỉ lệ. Bấm vào cỡ gần ý bạn nhất rồi chỉnh thêm trên phiếu.</p>
+  </div>
+  <div class="hang" tabindex="0" role="group" aria-label="Năm cỡ kệ, kéo ngang để xem hết">
+    <ul>
+      {CO.map((c) => (
+        <li>
+          <a href={duong(c.ke)} data-chon={JSON.stringify(c.ke)}>
+            <span class="dung" data-mau={c.ke.go}><Fragment set:html={svgTruoc(c.ke)} /></span>
+            <span class="ten"><b>{c.ten}</b><span>{c.ta}</span><span>{coChu(c.ke)}</span><span class="tien">{goCua(c.ke.go).ten}, {tienChu(gia(c.ke).tong)}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
