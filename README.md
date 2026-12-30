@@ -11,7 +11,7 @@ Khách tự chỉnh kích thước chiếc kệ 3D, tháo ráp từng mộng, th
 - **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
 - **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
 
-Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+**Dùng agent (Claude Code, Codex…) để sửa web này:** mở thư mục này rồi giao việc. Claude Code tự đọc `CLAUDE.md`; agent khác thì bảo nó "đọc README.md và AGENTS.md rồi làm".
 
 ---
 
@@ -24,6 +24,13 @@ npm install
 npm run dev      # http://localhost:4325
 npm run build    # ra thư mục dist
 ```
+
+## Thiết kế theo ý nào
+
+- **Khách của trang:** người cần một cái kệ vừa đúng chỗ trống ở nhà, muốn biết giá trước khi gọi thợ.
+- **Điểm nhấn:** chỉnh bề ngang, số tầng, loại gỗ thì kệ 3D và giá đổi theo; kéo khung thì kệ tháo rời từng thanh, thấy mộng ăn vào lỗ.
+- **Nhìn:** tường vôi xanh ngọc của nhà cũ, kệ gỗ đứng trước tường, phiếu đóng kệ bằng giấy trắng. Đỏ sơn chỉ dùng cho chỗ đang chọn. Chữ Alfa Slab One và Commissioner.
+- **Giữ nguyên khi sửa:** hình, số đo, giá phải ra từ cùng một danh sách món gỗ. Đầu gỗ ra đầu gỗ, mặt dọc ra mặt dọc.
 
 ## Sửa ở đâu
 
@@ -55,7 +62,7 @@ Chạy trên bản đã build:
 
 ```
 node kiem/thu.mjs                                  # phần chỉnh kệ, tháo ráp, tính giá, đặt kệ
-node D:/TAI/landing-chung/kiem.mjs mong-web        # bộ kiểm chung cho các trang mẫu
+node kiem/chung.mjs        # bộ kiểm chung cho các trang mẫu
 ```
 
 `node kiem/thu.mjs "tháo ráp"` chỉ chạy một nhóm. `kiem/xem.mjs` chụp trang ở cỡ màn tùy chọn để xem bằng mắt.

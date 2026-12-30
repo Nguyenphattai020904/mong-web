@@ -3,14 +3,13 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { gzipSync } from "node:zlib";
 import { cao, chuKe, dem, GO, MAC_DINH } from "../src/ke.mjs";
 import sharp from "sharp";
 import { CO } from "../src/xuong.mjs";
 import tinh from "./tinh.mjs";
+import { chromium } from "playwright-core";
 
-const { chromium } = createRequire("D:/TAI/de-web/mau-3d/package.json")("playwright-core");
 const goc = path.resolve(import.meta.dirname, "../dist");
 const loc = process.argv[2];
 let dat = 0;

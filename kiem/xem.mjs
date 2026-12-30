@@ -1,7 +1,6 @@
+import { chromium } from "playwright-core";
 // Chụp vài khung để xem bằng mắt: node kiem/xem.mjs <thư mục ra> tên=rộngxcao[:lệnh] …
 // Lệnh: y1200 (cuộn tới), dau (chỉ màn đầu), ca (cả trang), t70 (tháo 70%), gan, qngang=100+tang=6, full, off, phang (không WebGL)
-import { createRequire } from "node:module";
-const { chromium } = createRequire("D:/TAI/de-web/mau-3d/package.json")("playwright-core");
 const [out, ...viec] = process.argv.slice(2);
 const b = await chromium.launch({ channel: "chrome", args: ["--ignore-gpu-blocklist"] });
 const mot = async (v) => {

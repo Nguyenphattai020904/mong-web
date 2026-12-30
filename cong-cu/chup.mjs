@@ -1,10 +1,9 @@
 // Chụp hình tĩnh của trang từ chính bộ vẽ 3D: node cong-cu/chup.mjs [tên…]
 // Cần máy chủ thử đang chạy ở cổng 4325 và Chrome. Tên: tinh, buoc, van, mau, chia-se. Bỏ trống là chụp hết.
 import fs from "node:fs";
-import { createRequire } from "node:module";
 import sharp from "sharp";
+import { chromium } from "playwright-core";
 
-const { chromium } = createRequire("D:/TAI/de-web/mau-3d/package.json")("playwright-core");
 const chon = process.argv.slice(2);
 const can = (ten) => !chon.length || chon.includes(ten);
 const ra = new URL("../src/anh/", import.meta.url).pathname.slice(1);
